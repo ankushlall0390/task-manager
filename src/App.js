@@ -1,10 +1,26 @@
-import logo from './logo.svg';
+import TaskInput from './components/TaskInput';
 import './App.css';
+import { useState } from 'react';
 
 function App() {
+
+  const [tasks, setTasks] = useState('')
+
+  const addTask=(text)=>{
+    const taskData = {
+      id: Date.now(),
+      description: text,
+      completed: false
+    };
+
+    setTasks([taskData, ...tasks]);
+
+  };
+
+
   return (
     <div>
-      <h1 className='text-red-500'>Hello</h1>
+      <TaskInput onAdd={addTask}/>
     </div>
   );
 }
