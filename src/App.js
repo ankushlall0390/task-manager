@@ -25,11 +25,16 @@ function App() {
     setTasks(updatedTasks);
   };
 
+  const handleDelete = (id) =>{
+    const updatedTasks = tasks.filter((task) => task.id !== id);
+    setTasks(updatedTasks);
+
+  }
 
   return (
     <div>
       <TaskInput onAdd={addTask}/>
-      <TaskList tasks={tasks} onToggle={handleToggle} />
+      <TaskList tasks={tasks} onToggle={handleToggle} onDelete={handleDelete} />
     </div>
   );
 }
